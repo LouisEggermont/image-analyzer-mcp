@@ -51,8 +51,8 @@ def setup_logging():
     file_handler.setFormatter(formatter)
     root_logger.addHandler(file_handler)
     
-    # 控制台处理器
-    console_handler = logging.StreamHandler(sys.stdout)
+    # 控制台处理器: 使用 stderr 而不是 stdout.
+    console_handler = logging.StreamHandler(sys.stderr)
     console_handler.setLevel(getattr(logging, log_level))
     console_handler.setFormatter(formatter)
     root_logger.addHandler(console_handler)
@@ -432,33 +432,32 @@ if __name__ == "__main__":
                 # 如果失败，使用ASCII字符
                 pass
         
-        print("启动图片分析MCP服务器...")
-        print("可用工具:")
-        print("  - analyze_image: 分析图片内容")
-        print("  - analyze_image_categories: 按类别分析图片")
-        print("  - extract_text_from_image: 提取图片文字")
-        print("  - check_ollama_status: 检查服务状态")
-        print("  - list_supported_formats: 列出支持格式")
-        print("  - batch_analyze_images: 批量分析图片")
-        print("可用资源:")
-        print("  - config://ollama: 获取配置信息")
-        print("可用提示:")
-        print("  - image_analysis_prompt: 生成分析提示词")
-        print(f"日志文件: {log_file}")
-        print()
-        
+        logger.info("启动图片分析MCP服务器...")
+        logger.info("可用工具:")
+        logger.info("  - analyze_image: 分析图片内容")
+        logger.info("  - analyze_image_categories: 按类别分析图片")
+        logger.info("  - extract_text_from_image: 提取图片文字")
+        logger.info("  - check_ollama_status: 检查服务状态")
+        logger.info("  - list_supported_formats: 列出支持格式")
+        logger.info("  - batch_analyze_images: 批量分析图片")
+        logger.info("可用资源:")
+        logger.info("  - config://ollama: 获取配置信息")
+        logger.info("可用提示:")
+        logger.info("  - image_analysis_prompt: 生成分析提示词")
+        logger.info(f"日志文件: {log_file}")
+        logger.info("")
+
         logger.info("所有组件初始化完成，准备启动MCP服务器...")
-        
+
         # 启动服务器
         logger.info("正在启动MCP服务器...")
         mcp.run()
         
     except KeyboardInterrupt:
         logger.info("收到中断信号，正在关闭服务器...")
-        print("\n服务器已停止")
+        logger.info("服务器已停止")
     except Exception as e:
         logger.error(f"服务器启动失败: {e}")
         logger.error(f"详细错误: {traceback.format_exc()}")
-        print(f"服务器启动失败: {e}")
-        print(f"详细日志请查看: {log_file}")
+        logger.error(f"详细日志请查看: {log_file}")
         sys.exit(1)
